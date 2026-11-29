@@ -1,0 +1,22 @@
+manamboatra table patient misy ny info momba anle patient (etat civil)
+
+puis manao crud patient, miaraka am affichage fiche patient
+
+manana patientController zay zao manao crud patientController
+puis micreer methode 1 ao anatin'io ohatra oe: getAll annoter @Api donc mamerina Json
+
+manamboatra programme autonome 1 , mirecuperer ny patient rehetra, de pour chaque patient, mgenerer qrcode, de msauvegarder an'io avy eo (mampiase anle getAll() teo ambony)
+
+manisy repertoire oe patient puis id puis qrcode puis id_qrcode.jpeg raha mboa tsisy le izy de creena
+
+info atao anaty qrcode (mbola tsy asina)
+
+ny fiche patient asina sarinle qrcode
+
+
+depot 1 ihany no any am git, fa misy repertoire 2 samihafa ao : projet principal et autonome
+
+le autonome, zany maka ny patient rehetra miantso anle API getAll() annoter @ApiRest
+
+puis pour chaque patient generer un qrcode et ...
+
