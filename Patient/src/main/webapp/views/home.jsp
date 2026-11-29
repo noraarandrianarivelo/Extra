@@ -8,9 +8,9 @@
     <title>Home</title>
 </head>
 <body>
-    <h1>Bonjour de home.jsp</h1>
+    <h1>Bonjour</h1>
 
-    <p>Pour voir la liste des objets, cliquer sur le bouton "Liste"</p>
-    <a href="liste">Liste</a>
+    <p>Pour voir la liste des patients, cliquer sur le bouton "Liste"</p>
+    <a href="patients">Liste</a>
 </body>
 </html>

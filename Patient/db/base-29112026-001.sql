@@ -21,3 +21,5 @@ create table patient (
     id_situation_matrimoniale int references situation_matrimoniale(id_situation_matrimoniale) not null, -- celibataire, marié, divorcé, veuf
     telephone varchar(15) not null
 );
+
+insert into patient (nom, prenom, sexe, domicile, lieu_naissance, date_naissance, id_situation_matrimoniale, telephone) values ('Rakoto', 'Jean', 'M', 'Antananarivo', 'Antananarivo', '1990-01-01', 1, '0341234567');
