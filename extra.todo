@@ -20,3 +20,16 @@ le autonome, zany maka ny patient rehetra miantso anle API getAll() annoter @Api
 
 puis pour chaque patient generer un qrcode et ...
 
+
+
+
+==================================================================================================================================================================
+
+Sprint 1: CRUD PATIENT
+manao crud resaka patient. Dans patient, on a nom, prenom, etat_civil
+
+puis apres ca, manamboatra page zany pour ajouter, lister, ... les patients, et page pour afficher la fiche du patient (nom, prenom, ...)
+
+
+Sprint 2: QR CODE
+
