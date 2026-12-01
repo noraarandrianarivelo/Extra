@@ -32,7 +32,7 @@ public class PatientRepositoryImpl implements PatientRepository {
             p.setSexe(rs.getString("sexe"));
             p.setDomicile(rs.getString("domicile"));
             p.setLieu_naissance(rs.getString("lieu_naissance"));
-            p.setDate_naissance(rs.getDate("date_naissance").toLocalDate());
+            p.setDate_naissance(rs.getDate("date_naissance").toString());
             p.setId_situation_matrimoniale(rs.getInt("id_situation_matrimoniale"));
             p.setTelephone(rs.getString("telephone"));
             return p;

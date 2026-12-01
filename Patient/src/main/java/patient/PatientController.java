@@ -1,6 +1,5 @@
 package patient.Controller;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -90,7 +89,7 @@ public class PatientController {
         patient.setSexe(sexe);
         patient.setDomicile(domicile.trim());
         patient.setLieu_naissance(lieu_naissance.trim());
-        patient.setDate_naissance(LocalDate.parse(date_naissance));
+        patient.setDate_naissance(date_naissance);
         patient.setId_situation_matrimoniale(id_situation_matrimoniale);
         patient.setTelephone(telephone.trim());
 
@@ -122,7 +121,7 @@ public class PatientController {
         patient.setSexe(sexe);
         patient.setDomicile(domicile.trim());
         patient.setLieu_naissance(lieu_naissance.trim());
-        patient.setDate_naissance(LocalDate.parse(date_naissance));
+        patient.setDate_naissance(date_naissance);
         patient.setId_situation_matrimoniale(id_situation_matrimoniale);
         patient.setTelephone(telephone.trim());
 
