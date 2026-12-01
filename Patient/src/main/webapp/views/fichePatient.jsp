@@ -31,6 +31,7 @@
 
     <h1>Fiche Patient</h1>
 
+
     <%
         if (patient != null) {
     %>
@@ -55,6 +56,11 @@
             %>
         </p>
         <p>Téléphone: <%= escapeHtml(patient.getTelephone()) %></p>
+        <h2>QR Code</h2>
+        
+        <img src="http://localhost:8077/patient/<%= patient.getId_patient() %>/qrcode/<%= patient.getId_patient() %>-qrcode.jpg" alt="QR code de <%= escapeHtml(patient.getPrenom()) %> <%= escapeHtml(patient.getNom()) %>" width="300" height="300">
+
+
         <p>
             <a href="<%= request.getContextPath() %>/modifierPatient?id=<%= patient.getId_patient() %>">Modifier</a>
         </p>

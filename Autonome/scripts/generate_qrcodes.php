@@ -7,12 +7,11 @@ require_once __DIR__ . '/../services/QrCodeService.php';
 
 try {
 
-    // Récupération des patients
     $patientService = new PatientApiService();
 
     $patients = $patientService->getAllPatients();
 
-    // Service de génération des QR Codes
+    
     $qrCodeService = new QrCodeService();
 
     foreach ($patients as $patient) {
@@ -26,7 +25,7 @@ try {
             throw new RuntimeException("Réponse API invalide : id_patient doit être un entier positif.");
         }
 
-        // Génération du QR Code
+        // genere qrcode
         $path = $qrCodeService->generate($id);
 
         echo "QR Code du patient $id généré : $path\n";
