@@ -1,7 +1,5 @@
 package patient.model;
 
-import java.time.LocalDate;
-
 public class Patient {
     private int id_patient;
     private String nom;
@@ -9,7 +7,7 @@ public class Patient {
     private String sexe;
     private String domicile;
     private String lieu_naissance;
-    private LocalDate date_naissance;
+    private String date_naissance;
     private int id_situation_matrimoniale;
     private String telephone;
 
@@ -64,11 +62,11 @@ public class Patient {
         this.lieu_naissance = lieu_naissance;
     }
 
-    public LocalDate getDate_naissance() {
+    public String getDate_naissance() {
         return date_naissance;
     }
 
-    public void setDate_naissance(LocalDate date_naissance) {
+    public void setDate_naissance(String date_naissance) {
         this.date_naissance = date_naissance;
     }
 
@@ -89,7 +87,7 @@ public class Patient {
     }
 
     public Patient(int id_patient, String nom, String prenom, String sexe, String domicile, String lieu_naissance,
-            LocalDate date_naissance, int id_situation_matrimoniale, String telephone) {
+            String date_naissance, int id_situation_matrimoniale, String telephone) {
         this.id_patient = id_patient;
         this.nom = nom;
         this.prenom = prenom;
