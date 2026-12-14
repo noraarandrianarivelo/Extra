@@ -35,6 +35,11 @@ public class PatientServiceImpl implements PatientService {
     }
 
     @Override
+    public int savePatientAndReturnId(Patient patient) {
+        return patientRepository.saveAndReturnId(patient);
+    }
+    
+    @Override
     public void updatePatient(Patient patient) {
         patientRepository.update(patient);
     }

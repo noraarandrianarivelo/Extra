@@ -12,6 +12,8 @@ public interface PatientRepository {
 
     void save(Patient patient);
 
+    int saveAndReturnId(Patient patient);
+
     void update(Patient patient);
 
     void deleteById(int id);

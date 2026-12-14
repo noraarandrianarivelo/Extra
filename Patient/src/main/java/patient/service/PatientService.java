@@ -2,7 +2,6 @@ package patient.service;
 
 import java.util.List;
 import java.util.Optional;
-
 import patient.model.Patient;
 
 public interface PatientService {
@@ -12,6 +11,8 @@ public interface PatientService {
     Optional<Patient> getPatientById(int id);
 
     void savePatient(Patient patient);
+
+    int savePatientAndReturnId(Patient patient);
 
     void updatePatient(Patient patient);
 

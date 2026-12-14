@@ -31,7 +31,7 @@ try {
         echo "QR Code du patient $id généré : $path\n";
     }
 
-    echo "\nGénération terminée !";
+    echo "\QR Code genere avec succes !";
 
 } catch (Throwable $e) {
 
