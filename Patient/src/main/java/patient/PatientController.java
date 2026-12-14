@@ -12,6 +12,7 @@ import patient.service.PatientService;
 import patient.service.SituationMatrimonialeService;
 import patient.model.Patient;
 import patient.model.SituationMatrimoniale;
+import patient.service.OrderProducer;
 
 
 
@@ -93,11 +94,14 @@ public class PatientController {
         patient.setId_situation_matrimoniale(id_situation_matrimoniale);
         patient.setTelephone(telephone.trim());
 
-        applicationContext.getBean(PatientService.class).savePatient(patient);
+        int newId = applicationContext.getBean(PatientService.class).savePatientAndReturnId(patient);
 
         ModelAndView mv = new ModelAndView("listePatient");
         mv.addAttribut("patients", applicationContext.getBean(PatientService.class).getAllPatients());
         mv.addAttribut("message", "Le patient a été ajouté avec succès.");
+
+        OrderProducer orderProducer = applicationContext.getBean(OrderProducer.class);
+        orderProducer.sendMessage("", "patient", String.valueOf(newId));
         return mv;
     }
 

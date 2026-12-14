@@ -30,6 +30,58 @@ manao crud resaka patient. Dans patient, on a nom, prenom, etat_civil
 
 puis apres ca, manamboatra page zany pour ajouter, lister, ... les patients, et page pour afficher la fiche du patient (nom, prenom, ...)
 
+avec role: medecin et patient
 
 Sprint 2: QR CODE
 ao anaty fiche patient tokony misy qr code, de rehefa scannena le qr code de ny zavatra mipotra ao lien 
+
+
+
+
+Sprint 3: Decouplage
+==>>  Decoupler la enregistrement patient, et la generation et la sauvegarde du qr code dans le cdn (satria tsy votery tsy maintsy miaraka)
+
+Middleware (Message broker a installer)
+izy tsy antsoina par api, fa misy provider par language. 
+
+
+producer (producteur de message)
+consumer (consommeur de message)
+
+rehefa mproduire message izy de ao anaty instance ana queue
+
+vita ny insertion patient ao anaty base, de mandefa message oe ty id de patient ty inserer ao anaty base
+
+a faire: le consumer programme (main), refa misy message tonga zany eo, azony le message oe ty misy message vaovao, id zao.
+de avy eo manao generation anle qr code izy de sauvegardena
+
+mila mcreer autonome hafa zanyy eto. de iny no lasa mivadika consumer vu que le message misy id 1 ihany
+
+
+
+
+
+Tsy Sprint:
+- Securisation api
+- interface web haproxy
+
+
+
+Sprint 4: Consultation dokotera (parametre et ordonnance)
+iza no docteur, taiza ny etablissement medicale nanaovany azy, table d'association mampifandray anreo Consultation (patient, docteur, etablissement, date et heure)
+
+1 Consultation donne 1 parametre et 1 ordonnance
+
+mila manana entite medicaments zany satria manana ordonnance 
+medicaments (libelle)
+
+ordonnance (posologie medicaments (1 maraina, 1 hariva, ...) durant telle duree)
+
+ordonnance 1 mety misy fanafody maromaro , isakin minana fanafody 1 izy, de mila posologie sy duree anle traitement
+
+parametre: temperature, tension alterielle (misy chiffre roa), poids, pulsation (bpm coeur)
+
+
+dans fiche patient, tsika mila manana liste consultation, de hita ao daoly ny dokotera, etablissement, parametre, ordonnance, ...
+
+de le qrcode, refa scannena, de rediriger makany am le url ao anatiny ao miantso api, de afficher any am php ou autre le mombamomba anle patient, miaraka am liste ana consultation any

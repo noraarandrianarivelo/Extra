@@ -10,7 +10,7 @@
     <!-- Scan automatique des classes @Repository / @Service dans le package patient -->
     <context:component-scan base-package="patient.repository, patient.service"/>
 
-    <!-- Chargement des identifiants de connexion depuis db.properties -->
+    <!-- Chargement des paramètres de connexion -->
     <context:property-placeholder location="/WEB-INF/db.properties"/>
 
     <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
@@ -22,6 +22,29 @@
 
     <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
         <constructor-arg ref="dataSource"/>
+    </bean>
+
+    <!-- Connexion RabbitMQ et file utilisée par le service Patient -->
+    <bean id="rabbitConnectionFactory"
+          class="org.springframework.amqp.rabbit.connection.CachingConnectionFactory">
+        <constructor-arg value="${rabbit.host}"/>
+        <property name="port" value="${rabbit.port}"/>
+        <property name="username" value="${rabbit.username}"/>
+        <property name="password" value="${rabbit.password}"/>
+        <property name="virtualHost" value="${rabbit.virtual-host}"/>
+    </bean>
+
+    <bean id="patientQueue" class="org.springframework.amqp.core.Queue">
+        <constructor-arg value="${rabbit.queue}"/>
+        <constructor-arg value="true"/>
+    </bean>
+
+    <bean id="rabbitAdmin" class="org.springframework.amqp.rabbit.core.RabbitAdmin">
+        <constructor-arg ref="rabbitConnectionFactory"/>
+    </bean>
+
+    <bean id="rabbitTemplate" class="org.springframework.amqp.rabbit.core.RabbitTemplate">
+        <constructor-arg ref="rabbitConnectionFactory"/>
     </bean>
 
 </beans>
